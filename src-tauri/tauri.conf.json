@@ -59,7 +59,7 @@
   },
   "app": {
     "security": {
-      "csp": "script-src blob: data: filesystem: ws: wss: http: https: tauri: 'unsafe-eval' 'unsafe-inline' 'self' img-src: 'self'; connect-src ipc: http://ipc.localhost"
+      "csp": "script-src blob: data: filesystem: ws: wss: http: https: tauri: 'unsafe-eval' 'unsafe-inline' 'self'; img-src 'self' data: blob: filesystem: http: https:; connect-src 'self' ipc: http://ipc.localhost http://localhost:8080 http://localhost:44548 ws: wss:"
     },
     "windows": [
       {
