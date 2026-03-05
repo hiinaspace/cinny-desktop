@@ -21,11 +21,29 @@ pub fn run() {
         .plugin(tauri_plugin_localhost::Builder::new(port).build())
         .plugin(tauri_plugin_window_state::Builder::default().build())
         .setup(move |app| {
-            let url = format!("http://localhost:{}", port).parse().unwrap();
-            let window_url = WebviewUrl::External(url);
-            WebviewWindowBuilder::new(app, "main".to_string(), window_url)
-                .title("Cinny")
-                .build()?;
+            let mut main_window = app
+                .config()
+                .app
+                .windows
+                .iter()
+                .find(|window| window.label == "main")
+                .cloned()
+                .expect("missing `main` window config");
+
+            main_window.url = if cfg!(debug_assertions) {
+                WebviewUrl::External(
+                    app.config()
+                        .build
+                        .dev_url
+                        .clone()
+                        .expect("missing `build.devUrl`"),
+                )
+            } else {
+                let url = format!("http://localhost:{port}").parse().unwrap();
+                WebviewUrl::External(url)
+            };
+
+            WebviewWindowBuilder::from_config(app, &main_window)?.build()?;
             Ok(())
         })
         .run(context)

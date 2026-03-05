@@ -1,6 +1,12 @@
 {
   "identifier": "migrated",
   "description": "permissions that were migrated from v1",
+  "remote": {
+    "urls": [
+      "http://localhost:8080/*",
+      "http://localhost:44548/*"
+    ]
+  },
   "local": true,
   "windows": [
     "main"

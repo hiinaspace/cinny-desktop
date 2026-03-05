@@ -1,5 +1,11 @@
 {
   "identifier": "desktop-capability",
+  "remote": {
+    "urls": [
+      "http://localhost:8080/*",
+      "http://localhost:44548/*"
+    ]
+  },
   "platforms": [
     "macOS",
     "windows",
